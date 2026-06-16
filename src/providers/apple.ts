@@ -44,13 +44,13 @@ export class AppleCalendarProvider implements CalendarProvider {
             'Authorization': `Basic ${this.auth}`,
             'Content-Type': 'text/calendar; charset=utf-8',
           },
-          validateStatus: (status) => (status >= 200 && status < 300) || status === 404,
+          validateStatus: (status) => status >= 200 && status < 300,
         });
 
         if (response.status === 201) {
             result.added++;
         } else {
-            result.updated++; // 204 No Content usually means update
+            result.updated++;
         }
       } catch (error: any) {
         result.failed++;

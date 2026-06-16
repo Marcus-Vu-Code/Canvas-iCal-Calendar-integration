@@ -6,7 +6,11 @@ export class GoogleCalendarProvider implements CalendarProvider {
   private calendar;
 
   constructor(auth: any) {
-    this.calendar = google.calendar({ version: 'v3', auth });
+    const authClient = google.auth.fromJSON(auth);
+    if ('scopes' in authClient) {
+       (authClient as any).scopes = ['https://www.googleapis.com/auth/calendar'];
+    }
+    this.calendar = google.calendar({ version: 'v3', auth: authClient as any });
   }
 
   async syncEvents(events: CalendarEvent[]): Promise<SyncResult> {
